@@ -1,0 +1,272 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'popins', sans-serif;
+  background-color: #f9f9f9;
+  color: #111;
+  height: 100%;  /* Pastikan body memiliki tinggi penuh */
+  overflow-x: hidden;  /* Menghindari scroll horizontal */
+  overflow-y: auto;    /* Pastikan bisa scroll vertikal */
+}
+
+/* ======== Navbar ======== */
+header {
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 20px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000; /* Pastikan header tetap di atas */
+  transition: top 0.3s ease; /* Transisi mulus saat menghilang */
+}
+
+/* Hide header saat scroll ke bawah */
+.hide {
+  top: -100px; /* Menggeser header ke atas untuk menyembunyikan */
+}
+
+/* Navbar layout */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #222;
+  flex: 1;
+}
+ 
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+}
+
+/* ======== Hero Section (Left-aligned) ======== */
+.hero {
+  padding: 40px 40px 40px 40px;  /* Mengurangi padding agar konten lebih padat */
+  display: flex;
+  justify-content: space-between; /* Membuat jarak antara elemen kiri dan kanan */
+  align-items: center;  /* Menjaga posisi elemen secara vertikal */
+  min-height: 100vh; /* Pastikan hero section memiliki tinggi minimal untuk memungkinkan scroll */
+  z-index: 1;
+}
+
+.text-content {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.highlight {
+  color: orange;
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background-color: #0a0a23;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.btn:hover {
+  background-color: #1c1c3c;
+}
+
+/* ======== Social Media ======== */
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socials a {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+}
+
+.socials img {
+  width: 110%;
+  height: auto;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.socials img:hover {
+  filter: none;
+}
+
+/* ======== Changing Text (Animation) ======== */
+#changing-text {
+  color: rgb(91, 5, 5);
+  font-weight: bold;
+  border-right: 2px solid rgb(45, 30, 2);
+  padding-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink 0.1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: orange }
+}
+
+/* Responsif - Sesuaikan tampilan di perangkat kecil */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .scene {
+    width: 350px;  /* Menyesuaikan ukuran carousel di layar kecil */
+    height: 300px;
+  }
+}
+
+/* === 3D Carousel === */
+.scene {
+  width: 500px;
+  height: 400px;
+  perspective: 1500px;
+  position: absolute;  /* Mengatur posisi absolute agar tetap berada di atas konten */
+  right: 40px; /* Mengatur jarak ke kanan */
+  top: 200px;  /* Menurunkan posisi carousel lebih banyak (dari 80px ke 150px) agar sejajar dengan teks */
+  z-index: 5; /* Pastikan berada di atas background */
+}
+
+.carousel3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate 15s linear infinite;
+}
+
+.carousel3d img {
+  position: absolute;
+  width: 250px;
+  height: 200px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+  transform-style: preserve-3d;
+}
+
+.carousel3d img:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
+.carousel3d img:nth-child(2) { transform: rotateY(120deg) translateZ(250px); }
+.carousel3d img:nth-child(3) { transform: rotateY(240deg) translateZ(250px); }
+
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* === Background Animation === */
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.background-animation:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/chemical-pattern.png');
+  animation: moveLines 5s linear infinite;
+  opacity: 0.1;
+}
+
+@keyframes moveLines {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* === Particle Animation === */
+.particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: rgb(0, 0, 0);
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: particleMove 5s linear infinite, particleFlicker 0.5s alternate infinite;
+}
+
+@keyframes particleMove {
+  0% { transform: scale(1) translateX(0) translateY(0); }
+  100% { transform: scale(0) translateX(150px) translateY(-150px); }
+}
+
+@keyframes particleFlicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.8; }
+}
+
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff; /* Atau gunakan 'transparent' */
+  z-index: -1;
+}
